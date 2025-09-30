@@ -12,14 +12,14 @@ namespace ScreenSaver.Models
     /// </summary>
     internal class Snowflake
     {
-        private readonly Image _image;
-        private readonly int _formWidth;
-        private readonly int _formHeight;
-        private readonly Random _random;
+        private readonly Image image;
+        private readonly int formWidth;
+        private readonly int formHeight;
+        private readonly Random random;
 
-        private int _size;
-        private int _fallSpeed;
-        private int _appearDelay;
+        private int size;
+        private int fallSpeed;
+        private int appearDelay;
 
         /// <summary>
         /// Координата X
@@ -41,10 +41,10 @@ namespace ScreenSaver.Models
         /// </summary>
         public Snowflake(Image image, int formWidth, int formHeight, Random random)
         {
-            _image = image;
-            _formWidth = formWidth;
-            _formHeight = formHeight;
-            _random = random;
+            this.image = image;
+            this.formWidth = formWidth;
+            this.formHeight = formHeight;
+            this.random = random;
             Reset();
         }
 
@@ -55,15 +55,15 @@ namespace ScreenSaver.Models
         {
             if (!Active)
             {
-                _appearDelay--;
-                if (_appearDelay <= 0)
+                appearDelay--;
+                if (appearDelay <= 0)
                     Active = true;
                 return;
             }
 
-            Y += _fallSpeed;
+            Y += fallSpeed;
 
-            if (Y > _formHeight)
+            if (Y > formHeight)
                 Reset();
         }
 
@@ -73,16 +73,16 @@ namespace ScreenSaver.Models
         public void Draw(Graphics g)
         {
             if (Active)
-                g.DrawImage(_image, new Rectangle(X, Y, _size, _size));
+                g.DrawImage(image, new Rectangle(X, Y, size, size));
         }
 
         private void Reset()
         {
-            _size = _random.Next(35, 65);
-            _fallSpeed = 10;
+            size = random.Next(35, 65);
+            fallSpeed = 10;
 
-            X = _random.Next(0, _formWidth);
-            Y = _random.Next(-_formHeight, 500);
+            X = random.Next(0, formWidth);
+            Y = random.Next(-formHeight, 500);
             Active = false;
         }
     }

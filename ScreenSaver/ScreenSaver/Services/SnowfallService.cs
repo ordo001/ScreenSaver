@@ -12,7 +12,7 @@ namespace ScreenSaver.Services
     /// </summary>
     internal class SnowfallService
     {
-        private readonly List<Snowflake> _snowflakes;
+        private readonly List<Snowflake> snowflakes;
 
         /// <summary>
         /// Инициализировать новый экземпляр
@@ -20,20 +20,20 @@ namespace ScreenSaver.Services
         public SnowfallService(Image snowflakeImage, int formWidth, int formHeight, int snowflakeCount)
         {
             var random = new Random();
-            _snowflakes = new List<Snowflake>();
+            snowflakes = new List<Snowflake>();
             for (int i = 0; i < snowflakeCount; i++)
-                _snowflakes.Add(new Snowflake(snowflakeImage, formWidth, formHeight, random));
+                snowflakes.Add(new Snowflake(snowflakeImage, formWidth, formHeight, random));
         }
 
         /// <summary>
         /// Обновить состояние снежинки
         /// </summary>
-        public void Update() => _snowflakes.ForEach(s => s.Update());
+        public void Update() => snowflakes.ForEach(s => s.Update());
 
         /// <summary>
         /// Нарисовать снежинку
         /// </summary>
         /// <param name="g"></param>
-        public void Draw(Graphics g) => _snowflakes.ForEach(s => s.Draw(g));
+        public void Draw(Graphics g) => snowflakes.ForEach(s => s.Draw(g));
     }
 }

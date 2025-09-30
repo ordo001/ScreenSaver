@@ -11,16 +11,16 @@ namespace ScreenSaver.Services
     /// </summary>
     internal class RenderService
     {
-        private readonly Image _background;
-        private readonly SnowfallService _snowfall;
+        private readonly Image background;
+        private readonly SnowfallService snowfall;
 
         /// <summary>
         /// Инициализировать новый экземпляр
         /// </summary>
         public RenderService(Image background, SnowfallService snowfall)
         {
-            _background = background;
-            _snowfall = snowfall;
+            this.background = background;
+            this.snowfall = snowfall;
         }
 
         /// <summary>
@@ -28,8 +28,8 @@ namespace ScreenSaver.Services
         /// </summary>
         public void Render(Graphics g, int width, int height)
         {
-            g.DrawImage(_background, new Rectangle(0, 0, width, height));
-            _snowfall.Draw(g);
+            g.DrawImage(background, new Rectangle(0, 0, width, height));
+            snowfall.Draw(g);
         }
     }
 }
